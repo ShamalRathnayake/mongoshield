@@ -53,7 +53,7 @@ ARG NPM_BEFORE=""
 # Runs on the builder's own CPU architecture ($BUILDPLATFORM) even for arm64 images:
 # its output (JavaScript and an npm tarball) is identical on every platform, and
 # running natively avoids slow QEMU emulation in multi-arch builds.
-FROM --platform=$BUILDPLATFORM node:24-trixie@sha256:8c761eca2bf7eec965f946cf47b8090143cb41f45f2f8699af0cc0298d2d2d19 AS build
+FROM --platform=$BUILDPLATFORM node:25-trixie@sha256:b6cf8d20ee78aa10f0a6b98242e26d547869801abd6bc3f7094b0a54301dee02 AS build
 
 WORKDIR /repo
 
@@ -96,7 +96,7 @@ RUN pnpm --filter mongoshield build \
 # Runs on the *target* platform. All dependencies are pure JavaScript today, but
 # installing on the target means a future dependency with platform-specific
 # optional packages still gets the right ones.
-FROM node:24-trixie-slim@sha256:54f84b4cf8432b21aaffd5d3ce8d41e12cea0d10d33c09d2f3c9879d49d6b446 AS deps
+FROM node:25-trixie-slim@sha256:aabbe39553d15ede8a97cc60c9e1a97034ff772afcf696ea42b94e7f5f2ec71b AS deps
 ARG CLOUD_SDKS
 ARG NPM_BEFORE
 
